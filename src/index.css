@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-preco: "Sofia Sans Extra Condensed", sans-serif;
+  --font-texto: "Sofia Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-texto);
+    font-weight: 500;
+    background: #efe9ee;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-preco);
+    font-weight: 900;
+  }
+
+  button {
+    font-weight: 700;
+  }
+}
