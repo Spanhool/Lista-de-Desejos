@@ -12,6 +12,7 @@ export default function Formulario({ onAdicionar, onFechar }) {
       categoria: dados.get("categoria"),
       link: dados.get("link"),
       imagem: dados.get("imagem"),
+      preencher: dados.get("preencher") === "on",
     });
 
     onFechar();
@@ -38,6 +39,11 @@ export default function Formulario({ onAdicionar, onFechar }) {
         <label>
           Imagem
           <input name="imagem" placeholder="/fotos/tenis.png" required className={campo} />
+        </label>
+
+        <label htmlFor="" className="flex items-center gap-1">
+          <input type="checkbox" name="preencher" className="h-5 w-5" />
+          Preencher o card com a foto
         </label>
 
         <label>
