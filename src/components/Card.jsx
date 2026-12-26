@@ -4,7 +4,7 @@ export default function Card({ produto, onExcluir }) {
       className="w-full sm:w-64 overflow-hidden rounded-2xl border-[3px] border-black
     bg-white shadow-[5px_5px_0_#000] flex flex-col"
     >
-      <div className="h-52 sm:h-40 w-full bg-purple-400 shrink-0">
+      <div className="h-52 sm:h-40 w-full bg-white p-4 shrink-0">
         <img src={produto.imagem} alt={produto.nome} className="h-full w-full object-contain" />
       </div>
 
