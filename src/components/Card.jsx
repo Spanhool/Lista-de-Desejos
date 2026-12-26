@@ -2,10 +2,10 @@ export default function Card({ produto, onExcluir }) {
   return (
     <div
       className="w-full sm:w-64 overflow-hidden rounded-2xl border-[3px] border-black
-    bg-white shadow-[5px_5px_0_#000] flex flex-col justify-center"
+    bg-white shadow-[5px_5px_0_#000] flex flex-col"
     >
-      <div className="h-52 sm:h-40 w-full bg-purple-400">
-        <img src={produto.imagem} alt={produto.nome} className="h-full w-full object-cover" />
+      <div className="h-52 sm:h-40 w-full bg-purple-400 shrink-0">
+        <img src={produto.imagem} alt={produto.nome} className="h-full w-full object-contain" />
       </div>
 
       <hr className="border-2 border-black" />
@@ -16,7 +16,7 @@ export default function Card({ produto, onExcluir }) {
         {produto.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
       </p>
 
-      <div className="flex items-center justify-between ml-4 mr-4 mb-4">
+      <div className="flex items-center justify-between mt-auto p-4">
         <a href={produto.link} target="_blank" className="font-texto">
           Ver na loja
         </a>
