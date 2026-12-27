@@ -1,3 +1,4 @@
+import { categorias } from "../categorias";
 const campo = "w-full rounded-xl border-[3px] border-black p-2";
 
 export default function Formulario({ onAdicionar, onFechar }) {
@@ -49,10 +50,11 @@ export default function Formulario({ onAdicionar, onFechar }) {
         <label>
           Categoria
           <select name="categoria" className={campo}>
-            <option>Eletrônicos</option>
-            <option>Casa</option>
-            <option>Roupas</option>
-            <option>Outros</option>
+            {categorias.map(({ nome }) => {
+              <option value="" key={nome}>
+                {nome}
+              </option>;
+            })}
           </select>
         </label>
 

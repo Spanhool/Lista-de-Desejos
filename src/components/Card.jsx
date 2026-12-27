@@ -17,12 +17,11 @@ export default function Card({ produto, onExcluir }) {
       <hr className="border-2 border-black" />
 
       <h2 className="font-texto font-semibold ml-4 mt-4 mb-1">{produto.nome}</h2>
-      <p className="font-preco font-black text-3xl ml-4 mb-1">
-        {" "}
+      <p className="font-preco font-black text-3xl ml-4">
         {produto.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
       </p>
 
-      <div className="flex items-center justify-between mt-auto p-4">
+      <div className="flex items-center justify-between p-3 ml-1">
         <a href={produto.link} target="_blank" className="font-texto">
           Ver na loja
         </a>
