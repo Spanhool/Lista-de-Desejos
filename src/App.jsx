@@ -1,15 +1,24 @@
 import "./App.css";
 import BotaoAdd from "./components/BotaoAdd";
 import Card from "./components/Card";
-import { useState, useEffect } from "react";
 import Formulario from "./components/Formulario";
 import Filtro from "./components/Filtro";
+import { useState, useEffect } from "react";
+import { supabase } from "./supabase";
+import Login from "./components/Login";
 
 function App() {
   const [produtos, setProdutos] = useState(() => {
     const salvos = localStorage.getItem("produtos");
     return salvos ? JSON.parse(salvos) : [];
   });
+
+  const [sessao, setSessao] = useState(undefined);
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_evento, atual) => setSessao(atual));
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   function adicionarProduto(novoProduto) {
     setProdutos([...produtos, novoProduto]);
@@ -29,6 +38,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("produtos", JSON.stringify(produtos), [produtos]);
   });
+
+  if (sessao === undefined) return null;
+  if (!sessao) return <Login />;
+
   return (
     <>
       <div>

@@ -49,12 +49,12 @@ export default function Formulario({ onAdicionar, onFechar }) {
 
         <label>
           Categoria
-          <select name="categoria" className={campo}>
-            {categorias.map(({ nome }) => {
+          <select name="categoria" required className={campo}>
+            {categorias.map(({ nome }) => (
               <option value="" key={nome}>
                 {nome}
-              </option>;
-            })}
+              </option>
+            ))}
           </select>
         </label>
 
