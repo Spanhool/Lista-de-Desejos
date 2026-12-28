@@ -7,7 +7,6 @@ export default function Formulario({ onAdicionar, onFechar }) {
     const dados = new FormData(evento.target);
 
     onAdicionar({
-      id: Date.now(),
       nome: dados.get("nome"),
       preco: Number(dados.get("preco")),
       categoria: dados.get("categoria"),
@@ -49,9 +48,12 @@ export default function Formulario({ onAdicionar, onFechar }) {
 
         <label>
           Categoria
-          <select name="categoria" required className={campo}>
+          <select name="categoria" required defaultValue="" className={campo}>
+            <option value="" disabled>
+              Escolha uma categoria
+            </option>
             {categorias.map(({ nome }) => (
-              <option value="" key={nome}>
+              <option key={nome} value={nome}>
                 {nome}
               </option>
             ))}

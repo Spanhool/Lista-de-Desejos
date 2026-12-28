@@ -8,36 +8,57 @@ import { supabase } from "./supabase";
 import Login from "./components/Login";
 
 function App() {
-  const [produtos, setProdutos] = useState(() => {
-    const salvos = localStorage.getItem("produtos");
-    return salvos ? JSON.parse(salvos) : [];
-  });
-
+  const [produtos, setProdutos] = useState([]);
   const [sessao, setSessao] = useState(undefined);
+  const [aberto, setAberto] = useState(false);
+  const [filtro, setFiltro] = useState("Todas");
 
+  // descobre quem está logado
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_evento, atual) => setSessao(atual));
     return () => data.subscription.unsubscribe();
   }, []);
 
-  function adicionarProduto(novoProduto) {
-    setProdutos([...produtos, novoProduto]);
+  const usuarioId = sessao?.user.id;
+
+  // busca os produtos no banco quando alguém entra
+  useEffect(() => {
+    if (!usuarioId) return;
+
+    async function carregarProdutos() {
+      const { data, error } = await supabase.from("produtos").select().order("created_at");
+      if (error) {
+        alert("Não deu para carregar a lista: " + error.message);
+        return;
+      }
+      setProdutos(data);
+    }
+
+    carregarProdutos();
+  }, [usuarioId]);
+
+  async function adicionarProduto(novoProduto) {
+    const { data, error } = await supabase.from("produtos").insert(novoProduto).select().single();
+    if (error) {
+      alert("Não deu para salvar: " + error.message);
+      return;
+    }
+    setProdutos((atuais) => [...atuais, data]);
   }
 
-  function excluirProduto(id) {
-    setProdutos(produtos.filter((produto) => produto.id !== id));
+  async function excluirProduto(id) {
+    const { error } = await supabase.from("produtos").delete().eq("id", id);
+    if (error) {
+      alert("Não deu para excluir: " + error.message);
+      return;
+    }
+    setProdutos((atuais) => atuais.filter((produto) => produto.id !== id));
   }
-
-  const [aberto, setAberto] = useState(false);
 
   const total = produtos.reduce((soma, produto) => soma + produto.preco, 0);
 
-  const [filtro, setFiltro] = useState("Todas");
   const produtosFiltrados =
     filtro === "Todas" ? produtos : produtos.filter((produto) => produto.categoria === filtro);
-  useEffect(() => {
-    localStorage.setItem("produtos", JSON.stringify(produtos), [produtos]);
-  });
 
   if (sessao === undefined) return null;
   if (!sessao) return <Login />;
